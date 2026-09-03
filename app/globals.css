@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/* ---- design tokens, measured from reference.mp4 ---------------------- */
+@theme {
+  --color-orange: #ee441a;
+  --color-orange-deep: #c0391b;
+  --color-orange-soft: #f8a48c;
+  --color-paper: #f4f4f4;
+  --color-card: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #4a4a4a;
+  --color-ink-mute: #8a8a8a;
+  --color-chip: #e9e7e8;
+  --color-hair: #dcdcdc;
+
+  --font-display: var(--font-archivo), "Arial Black", system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+/* The reference sets everything on an off-white canvas with a light scheme
+   only — it never has a dark mode, so the palette is stated once. */
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  background: var(--color-paper);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::selection {
+  background: var(--color-orange);
+  color: #fff;
+}
+
+/* ---- reusable primitives from the reference ------------------------- */
+
+/* Giant uppercase display type. Always fluid — no fixed px display sizes. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+}
+
+/* The faint 1px grid ruled over the hero. */
+@utility hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 20% 33.34%;
+}
+
+/* Stroke-only numerals used by the stat blocks. */
+@utility numeral-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-hair);
+}
+
+.hairline {
+  border-top: 1px solid var(--color-hair);
+}
+
+/* Marquee track: the row is duplicated in markup, so translating by -50%
+   lands exactly on the copy and loops seamlessly. */
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x var(--marquee-duration, 40s) linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Custom cursor replaces the pointer only where a real pointer exists. */
+@media (pointer: fine) {
+  .cursor-host,
+  .cursor-host a,
+  .cursor-host button {
+    cursor: none;
+  }
+}
+
+/* Softens the marquee where it runs under a fixed label. */
+@utility marquee-fade {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 4rem,
+    #000 calc(100% - 4rem),
+    transparent 100%
+  );
+}
