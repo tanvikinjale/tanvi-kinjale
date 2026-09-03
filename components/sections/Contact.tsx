@@ -14,14 +14,14 @@ type Status = "idle" | "sending" | "sent" | "error";
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
-  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+  const accessKey = process.env.WEB3FORMS_KEY;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!accessKey) {
       setStatus("error");
       setError(
-        "The form isn't connected yet — add NEXT_PUBLIC_WEB3FORMS_KEY to .env.local.",
+        "The form isn't connected yet — add WEB3FORMS_KEY to .env.local.",
       );
       return;
     }
