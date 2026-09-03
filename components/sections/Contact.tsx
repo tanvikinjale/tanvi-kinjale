@@ -7,28 +7,38 @@ import { profile } from "@/lib/content";
 type Status = "idle" | "sending" | "sent" | "error";
 
 /**
- * Web3Forms-backed contact card. The access key is public by design (it only
- * authorises posting to Tanvi's own inbox) and lives in .env.local — see
- * .env.example.
+ * Web3Forms-backed contact card.
+ *
+ * The submission must happen in the browser: Web3Forms rejects server-side
+ * posts on the free plan ("Use our API in client side"). That means the key
+ * has to be readable by client code, which in Next.js requires the
+ * NEXT_PUBLIC_ prefix — a bare WEB3FORMS_KEY compiles to `undefined` here.
+ *
+ * Exposing it is by design; an access key only authorises posting to the
+ * inbox that owns it.
  */
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
-  const accessKey = process.env.WEB3FORMS_KEY;
+  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
     if (!accessKey) {
       setStatus("error");
       setError(
-        "The form isn't connected yet — add WEB3FORMS_KEY to .env.local.",
+        "The form isn't connected. The environment variable must be named " +
+          "NEXT_PUBLIC_WEB3FORMS_KEY — the prefix is required — and Vercel " +
+          "needs a redeploy after you add it.",
       );
       return;
     }
 
     setStatus("sending");
     setError("");
-    const data = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const data = new FormData(formEl);
     data.append("access_key", accessKey);
     data.append("subject", "New message from your portfolio");
 
@@ -40,11 +50,11 @@ export default function Contact() {
       const json = await res.json();
       if (!res.ok || !json.success) throw new Error(json.message ?? "Failed");
       setStatus("sent");
-      e.currentTarget.reset();
+      formEl.reset();
     } catch (err) {
       setStatus("error");
       setError(
-        err instanceof Error ? err.message : "Something went wrong. Try email?",
+        err instanceof Error ? err.message : "Something went wrong.",
       );
     }
   }

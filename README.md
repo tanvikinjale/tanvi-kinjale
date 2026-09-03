@@ -28,6 +28,12 @@ shows a setup message and falls back to a `mailto:` link.
 2. `cp .env.example .env.local`
 3. Paste the key into `NEXT_PUBLIC_WEB3FORMS_KEY` and restart `npm run dev`.
 
+**The `NEXT_PUBLIC_` prefix is required and cannot be shortened.** Web3Forms
+rejects server-side posts on the free plan (*"Use our API in client side"*), so
+the form submits from the browser — and Next.js only exposes `NEXT_PUBLIC_*`
+variables to browser code. Naming it plain `WEB3FORMS_KEY` makes it read as
+`undefined`, and the form reports that it isn't connected.
+
 The key is safe to expose publicly — it only authorises posting to your own inbox.
 
 ## The avatar
@@ -65,4 +71,7 @@ The recurring pieces are `SplitHeading` (the scroll-driven word reveal), `Badge`
 ## Deploying
 
 Push to GitHub, import the repo at [vercel.com/new](https://vercel.com/new), and add
-`NEXT_PUBLIC_WEB3FORMS_KEY` as an environment variable. No other configuration is needed.
+`NEXT_PUBLIC_WEB3FORMS_KEY` as an environment variable.
+
+Then **redeploy**. `NEXT_PUBLIC_*` values are inlined at build time, so an
+already-built deployment will not pick up a new or renamed variable on its own.
