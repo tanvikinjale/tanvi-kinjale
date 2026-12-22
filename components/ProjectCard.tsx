@@ -15,14 +15,16 @@ const Arrow = () => (
 /**
  * Project card with the reference's white label bar underneath.
  *
- * Deployed projects show a real screenshot in a browser frame; the rest fall
- * back to a generated composition in the site palette, so both read as a set.
+ * Projects with an image show a real screenshot in a browser frame; the rest
+ * fall back to a generated composition in the site palette, so both read as a
+ * set. The key points and stack stay visible, since touch screens have no hover.
  */
 export default function ProjectCard({
   name,
   kind,
   title,
   body,
+  points,
   stack,
   href,
   live,
@@ -34,6 +36,7 @@ export default function ProjectCard({
   kind: string;
   title: string;
   body: string;
+  points: readonly string[];
   stack: readonly string[];
   href: string;
   live?: string | null;
@@ -84,7 +87,7 @@ export default function ProjectCard({
               </div>
             </div>
           ) : (
-            /* No deployment to screenshot — a loose orbit motif instead. */
+            /* No screenshot — a loose orbit motif instead. */
             <svg
               viewBox="0 0 400 300"
               className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105"
@@ -111,13 +114,6 @@ export default function ProjectCard({
 
           <div className="absolute inset-x-0 bottom-0 translate-y-full bg-white/95 p-5 transition-transform duration-500 group-hover:translate-y-0">
             <p className="text-ink-soft text-sm leading-relaxed">{body}</p>
-            <ul className="mt-3 flex flex-wrap gap-1.5">
-              {stack.map((s) => (
-                <li key={s} className="bg-chip px-2 py-1 text-[11px]">
-                  {s}
-                </li>
-              ))}
-            </ul>
           </div>
         </a>
 
@@ -131,7 +127,29 @@ export default function ProjectCard({
           <span className="text-ink-mute text-[13px]">/{kind}</span>
         </div>
 
-        <p className="text-ink-soft px-3 text-sm">{title}</p>
+        <h3 className="px-3 text-base font-semibold tracking-tight">{title}</h3>
+
+        <ul className="mt-3 space-y-2 px-3">
+          {points.map((pt) => (
+            <li
+              key={pt}
+              className="text-ink-soft flex gap-2.5 text-sm leading-relaxed"
+            >
+              <span aria-hidden className="text-orange shrink-0">
+                ↗
+              </span>
+              {pt}
+            </li>
+          ))}
+        </ul>
+
+        <ul aria-label="Tech stack" className="mt-4 flex flex-wrap gap-1.5 px-3">
+          {stack.map((s) => (
+            <li key={s} className="bg-chip px-2 py-1 text-[11px]">
+              {s}
+            </li>
+          ))}
+        </ul>
 
         <div className="flex gap-5 px-3 pt-4 pb-3">
           {live && (

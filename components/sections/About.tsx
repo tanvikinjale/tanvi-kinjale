@@ -21,8 +21,8 @@ export default function About() {
           </div>
           <p className="text-ink-soft mt-6 max-w-[34ch] text-sm leading-relaxed">
             Hi, I&rsquo;m {profile.first} — a {profile.role} based in{" "}
-            {profile.location}, currently building AI-powered systems at
-            Deloitte.
+            {profile.location}. Most recently I built AI-powered backend
+            systems at Deloitte.
           </p>
         </Reveal>
       </div>
@@ -31,9 +31,9 @@ export default function About() {
         <p className="text-ink-mute mt-10 max-w-[70ch] text-base leading-[1.85]">
           I work across the whole stack — React and Next.js interfaces, the
           FastAPI and .NET services behind them, and the databases underneath.
-          Lately that has meant AI work: multi-agent LLM workflows and OCR
-          pipelines that turn messy enterprise documents into structured
-          records. I&rsquo;ve shipped in C# on IIS, in Python with FastAPI and
+          Lately that has meant AI work: LangGraph agents that pause for human
+          approval, evaluations that test whether their output can be trusted,
+          and OCR pipelines for messy enterprise documents. I&rsquo;ve shipped in C# on IIS, in Python with FastAPI and
           Flask, and in JavaScript end to end.
         </p>
       </Reveal>

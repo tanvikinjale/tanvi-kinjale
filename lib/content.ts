@@ -4,12 +4,12 @@
 export const profile = {
   first: "Tanvi",
   last: "Kinjale",
-  role: "Full Stack Developer & AI Engineer",
+  role: "Software & AI Engineer",
   tagline:
-    "I build full-stack products and AI systems that turn unstructured documents into structured intelligence.",
-  bioLead: "Full stack developer and AI engineer",
+    "I build full-stack products and AI agents — tested, evaluated, and designed so a person makes the final call.",
+  bioLead: "Software and AI engineer",
   bioRest:
-    " building React and Next.js front ends, the APIs behind them, and multi-agent LLM workflows that pull structure out of messy enterprise documents.",
+    " building React and Next.js front ends, the Python and .NET APIs behind them, and LangGraph agents that keep people in control.",
   email: "tanvikinjale28@gmail.com",
   phone: "+91 9137584894",
   location: "Mumbai, India",
@@ -36,6 +36,9 @@ export const techStrip = [
   "Next.js",
   "Python",
   "FastAPI",
+  "LangGraph",
+  "Gemini",
+  "MCP",
   ".NET / C#",
   "PostgreSQL",
   "MongoDB",
@@ -53,7 +56,7 @@ export const stats = [
   },
   {
     value: "8.2",
-    label: "Current CGPA",
+    label: "BE CGPA",
     note: "BE Computer Engineering at RGIT, Mumbai University.",
   },
   {
@@ -86,13 +89,15 @@ export const services = [
   {
     no: "002",
     title: "AI & LLM\nSystems",
-    body: "Multi-agent workflows, LLM integrations, and OCR pipelines that pull structure out of unstructured documents.",
+    body: "LangGraph agents with human approval steps, structured LLM outputs, evaluation suites, and OCR pipelines for unstructured documents.",
     tags: [
+      "LangGraph",
       "Multi-Agent Workflows",
-      "LLM APIs",
+      "Human-in-the-Loop",
+      "LLM Evaluation",
+      "RAG",
+      "MCP Servers",
       "OCR Extraction",
-      "GenAI",
-      "Document Intelligence",
     ],
   },
   {
@@ -110,28 +115,71 @@ export const services = [
   },
 ] as const;
 
+// `points` are always visible on the card; `body` appears on hover.
+// Every figure here comes from the project's own README, eval results or tests.
 export const projects = [
+  {
+    name: "Beyond Hire",
+    kind: "AI Agents",
+    title: "Hiring Platform With Human-Approved AI Agents",
+    body: "An internal hiring system for HR and interviewers. It ranks resumes against a job description, writes interview kits, suggests interview times and drafts emails — and every email or booking waits in an inbox until HR approves it.",
+    points: [
+      "LangGraph ranking pipeline that saves progress in Postgres and resumes after a server restart.",
+      "Evaluation suite on 36 synthetic resumes: 99.8% of pairs ranked in the right order.",
+      "The evaluation exposed a prompt injection that raised a score from 5 to 100, now fixed.",
+      "Blind scoring, role-based access, and a read-only MCP server for AI assistants.",
+    ],
+    stack: ["FastAPI", "LangGraph", "React", "PostgreSQL", "Gemini", "MCP"],
+    href: "https://github.com/tanvikinjale/-beyond-hire",
+    live: null,
+    image: "/projects/beyond-hire.jpg",
+    hue: 18,
+  },
+  {
+    name: "Job Hunt Agent",
+    kind: "AI Agents",
+    title: "Daily Job Search Agent With A Review Desk",
+    body: "Finds fresh openings through official job-board APIs, scores them against a master resume, tailors an ATS-friendly resume for each match and drafts outreach. Then it pauses: nothing is ever sent automatically.",
+    points: [
+      "LangGraph workflow with parallel branches per job and a self-correcting tailoring loop.",
+      "Code-level guard rejects skills and numbers the model adds that aren't in the resume.",
+      "Checkpointed human review, an AI call budget, response caching and model fallback.",
+    ],
+    stack: ["Python", "LangGraph", "FastAPI", "React", "SQLite", "Gemini"],
+    href: "https://github.com/tanvikinjale/job-hunt-agent",
+    live: null,
+    image: "/projects/job-hunt-agent.jpg",
+    hue: 8,
+  },
   {
     name: "Legaily",
     kind: "AI Platform",
     title: "AI-Powered Legal Assistance Platform",
-    body: "A full-stack platform for legal document analysis — summarise and translate documents, ask questions about uploads, search Indian case law, and generate legal drafts through an AI chatbot.",
-    stack: ["Next.js", "FastAPI", "Firebase", "LLM"],
+    body: "A legal-aid platform for India. Summarise, simplify and question legal documents, search real court judgments, and draft notices and applications from ready templates.",
+    points: [
+      "Summarises, simplifies and translates legal PDFs into 13 Indian languages.",
+      "Live case-law search with rate limits, a daily spend cap and an offline fallback.",
+      "150+ automated backend tests, with every external service mocked.",
+    ],
+    stack: ["React", "FastAPI", "Firebase", "Gemini", "Tailwind CSS"],
     href: "https://github.com/tanvikinjale/legaily",
     live: "https://legaily-seven.vercel.app/",
     image: "/projects/legaily.jpg",
     hue: 18,
   },
   {
-    name: "Claim Validation",
-    kind: "Document AI",
-    title: "AI-Based Healthcare Claim Validation System",
-    body: "A medical document intelligence pipeline that uses OCR and generative AI to extract and validate diagnoses, pre-existing conditions, medications, and claim history — then generates insights supporting automated claim decisions.",
-    stack: ["Python", "FastAPI", "OCR", "OpenAI", "PostgreSQL"],
-    href: "https://github.com/tanvikinjale/Healthcare-Claim-validation-",
-    // Not deployed, so this card keeps the generated cover.
-    live: null,
-    image: null,
+    name: "YASH Electricals",
+    kind: "Business Website",
+    title: "Marketing Website For A Mumbai Contractor",
+    body: "A multi-page site for an electrical and spa-systems contractor, with service pages, a filterable project gallery, and call or WhatsApp contact in place of a form.",
+    points: [
+      "Data-driven service pages: one new entry creates the card, route and footer link.",
+      "WebP images with gallery thumbnails, and motion that respects reduced-motion settings.",
+    ],
+    stack: ["React", "Vite", "Tailwind CSS", "React Router", "Motion"],
+    href: "https://github.com/tanvikinjale/yash-electricals-and-spa-systems",
+    live: "https://yash-electricals-and-spa-systems.vercel.app",
+    image: "/projects/yash-electricals.jpg",
     hue: 8,
   },
 ] as const;
@@ -139,7 +187,7 @@ export const projects = [
 export const experience = [
   {
     company: "Deloitte",
-    period: "Jan 2026 - Present",
+    period: "Jan 2026 - Oct 2026",
     role: "Software Engineer Intern",
     points: [
       "Developed AI-powered backend applications using FastAPI and Flask, building scalable REST APIs.",
@@ -218,8 +266,17 @@ export const achievements = [
 
 export const skills = {
   Languages: ["JavaScript", "C", "C++", "C#", "Java", "Python"],
-  Frameworks: ["React.js", "Node.js", "FastAPI", ".NET", "Flask"],
+  Frameworks: ["React.js", "Next.js", "Node.js", "FastAPI", ".NET", "Flask"],
+  AI: [
+    "LangGraph",
+    "LangChain",
+    "LangSmith",
+    "RAG",
+    "AI Agents",
+    "MCP",
+    "Prompt Engineering",
+  ],
   Databases: ["MySQL", "MongoDB", "PostgreSQL", "Firebase", "Redis"],
   "Tools & Platforms": ["Git & GitHub", "Figma", "Postman", "Google Cloud", "IIS"],
-  Additional: ["JWT", "REST API Design", "GenAI", "Automation"],
+  Additional: ["JWT", "REST API Design", "Automation"],
 } as const;
